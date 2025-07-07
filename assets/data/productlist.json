@@ -9,7 +9,9 @@
       "description": "Nike Air Max 270 với đệm khí siêu êm và thiết kế năng động.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike002",
@@ -20,7 +22,9 @@
       "description": "Phiên bản kinh điển với chất liệu da cao cấp.",
       "gender": "Nữ",
       "category": "Casual",
-      "color": "Trắng"
+      "color": "#FFFFFF",
+      "type": "Casual",
+      "sale": false
     },
     {
       "id": "nike003",
@@ -31,7 +35,9 @@
       "description": "Thiết kế tối ưu cho hiệu suất chạy bộ chuyên nghiệp.",
       "gender": "Nam",
       "category": "Running",
-      "color": "Xanh dương"
+      "color": "#0000FF",
+      "type": "Running",
+      "sale": false
     },
     {
       "id": "nike004",
@@ -42,7 +48,9 @@
       "description": "Phong cách cổ điển với điểm nhấn retro thời trang.",
       "gender": "Nữ",
       "category": "Sneakers",
-      "color": "Be"
+      "color": "#F5F5DC",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike005",
@@ -53,7 +61,9 @@
       "description": "Đế React đàn hồi tối đa cho mọi buổi chạy dài.",
       "gender": "Nam",
       "category": "Running",
-      "color": "Xám"
+      "color": "#A9A9A9",
+      "type": "Running",
+      "sale": false
     },
     {
       "id": "nike006",
@@ -64,7 +74,9 @@
       "description": "Mẫu giày Nike thời trang, thoải mái cho hoạt động thường ngày.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Trắng"
+      "color": "#FFFFFF",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike007",
@@ -75,7 +87,9 @@
       "description": "Mẫu giày Nike thời trang, thoải mái cho hoạt động thường ngày.",
       "gender": "Nữ",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike008",
@@ -86,7 +100,9 @@
       "description": "Mẫu giày Nike thời trang, thoải mái cho hoạt động thường ngày.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike009",
@@ -97,7 +113,9 @@
       "description": "Mẫu giày Nike thời trang, thoải mái cho hoạt động thường ngày.",
       "gender": "Nữ",
       "category": "Sneakers",
-      "color": "Trắng"
+      "color": "#FFFFFF",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "nike0010",
@@ -108,7 +126,9 @@
       "description": "Mẫu giày Nike thời trang, thoải mái cho hoạt động thường ngày.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000",
+      "type": "Sneakers",
+      "sale": false
     },
     {
       "id": "adidas001",
@@ -119,7 +139,7 @@
       "description": "Adidas Ultraboost dành cho người yêu chạy bộ.",
       "gender": "Nam",
       "category": "Running",
-      "color": "Xám"
+      "color": "#A9A9A9"
     },
     {
       "id": "adidas002",
@@ -130,7 +150,7 @@
       "description": "Phong cách tối giản, phù hợp mọi hoàn cảnh.",
       "gender": "Nữ",
       "category": "Casual",
-      "color": "Trắng"
+      "color": "#FFFFFF"
     },
     {
       "id": "adidas003",
@@ -141,7 +161,7 @@
       "description": "Thiết kế hiện đại cùng đế Boost nổi bật.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000"
     },
     {
       "id": "adidas004",
@@ -152,7 +172,7 @@
       "description": "Thiết kế cổ điển từ những năm 60s.",
       "gender": "Nữ",
       "category": "Casual",
-      "color": "Xanh navy"
+      "color": "#000080"
     },
     {
       "id": "adidas005",
@@ -163,7 +183,7 @@
       "description": "Đệm Bounce đàn hồi, phù hợp chạy bộ & gym.",
       "gender": "Nam",
       "category": "Running",
-      "color": "Đỏ"
+      "color": "#FF0000"
     },
     {
       "id": "puma001",
@@ -174,7 +194,7 @@
       "description": "Thiết kế cá tính, công nghệ đệm êm ái.",
       "gender": "Nam",
       "category": "Sneakers",
-      "color": "Đỏ"
+      "color": "#FF0000"
     },
     {
       "id": "puma002",
@@ -185,7 +205,7 @@
       "description": "Nữ tính, thoải mái với đế cao thời trang.",
       "gender": "Nữ",
       "category": "Casual",
-      "color": "Hồng"
+      "color": "#FFC0CB"
     },
     {
       "id": "puma003",
@@ -196,7 +216,7 @@
       "description": "Công nghệ Nitro tăng hiệu suất chạy.",
       "gender": "Nam",
       "category": "Running",
-      "color": "Cam"
+      "color": "#FFA500"
     },
     {
       "id": "puma004",
@@ -207,7 +227,7 @@
       "description": "Kiểu dáng kinh điển, phù hợp phong cách retro.",
       "gender": "Nữ",
       "category": "Sneakers",
-      "color": "Đen"
+      "color": "#000000"
     },
     {
       "id": "puma005",
@@ -218,228 +238,7 @@
       "description": "Phong cách thể thao pha chút hoài cổ.",
       "gender": "Nam",
       "category": "Casual",
-      "color": "Xanh dương"
-    },
-    
-    {
-      "id": "adidas006",
-      "brand": "Adidas",
-      "name": "Adidas Model 6",
-      "price": 3420000,
-      "image": "assets/images/adidas_model_6.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nữ",
-      "category": "Running",
-      "color": "Xám"
-    },
-    {
-      "id": "adidas007",
-      "brand": "Adidas",
-      "name": "Adidas Model 7",
-      "price": 3540000,
-      "image": "assets/images/adidas_model_7.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nam",
-      "category": "Casual",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas008",
-      "brand": "Adidas",
-      "name": "Adidas Model 8",
-      "price": 3660000,
-      "image": "assets/images/adidas_model_8.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nữ",
-      "category": "Running",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas009",
-      "brand": "Adidas",
-      "name": "Adidas Model 9",
-      "price": 3780000,
-      "image": "assets/images/adidas_model_9.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nam",
-      "category": "Casual",
-      "color": "Xám"
-    },
-    {
-      "id": "adidas0010",
-      "brand": "Adidas",
-      "name": "Adidas Model 10",
-      "price": 3900000,
-      "image": "assets/images/adidas_model_10.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nữ",
-      "category": "Running",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas0011",
-      "brand": "Adidas",
-      "name": "Adidas Model 11",
-      "price": 4020000,
-      "image": "assets/images/adidas_model_11.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nam",
-      "category": "Casual",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas0012",
-      "brand": "Adidas",
-      "name": "Adidas Model 12",
-      "price": 4140000,
-      "image": "assets/images/adidas_model_12.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nữ",
-      "category": "Running",
-      "color": "Xám"
-    },
-    {
-      "id": "adidas0013",
-      "brand": "Adidas",
-      "name": "Adidas Model 13",
-      "price": 4260000,
-      "image": "assets/images/adidas_model_13.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nam",
-      "category": "Casual",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas0014",
-      "brand": "Adidas",
-      "name": "Adidas Model 14",
-      "price": 4380000,
-      "image": "assets/images/adidas_model_14.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nữ",
-      "category": "Running",
-      "color": "Xanh"
-    },
-    {
-      "id": "adidas0015",
-      "brand": "Adidas",
-      "name": "Adidas Model 15",
-      "price": 4500000,
-      "image": "assets/images/adidas_model_15.png",
-      "description": "Adidas thiết kế hiện đại, phù hợp cho thể thao và thời trang.",
-      "gender": "Nam",
-      "category": "Casual",
-      "color": "Xám"
-    },
-    {
-      "id": "puma006",
-      "brand": "Puma",
-      "name": "Puma Model 6",
-      "price": 3040000,
-      "image": "assets/images/puma_model_6.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nam",
-      "category": "Sport",
-      "color": "Đen"
-    },
-    {
-      "id": "puma007",
-      "brand": "Puma",
-      "name": "Puma Model 7",
-      "price": 3130000,
-      "image": "assets/images/puma_model_7.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nữ",
-      "category": "Sneakers",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma008",
-      "brand": "Puma",
-      "name": "Puma Model 8",
-      "price": 3220000,
-      "image": "assets/images/puma_model_8.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nam",
-      "category": "Sport",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma009",
-      "brand": "Puma",
-      "name": "Puma Model 9",
-      "price": 3310000,
-      "image": "assets/images/puma_model_9.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nữ",
-      "category": "Sneakers",
-      "color": "Đen"
-    },
-    {
-      "id": "puma0010",
-      "brand": "Puma",
-      "name": "Puma Model 10",
-      "price": 3400000,
-      "image": "assets/images/puma_model_10.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nam",
-      "category": "Sport",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma0011",
-      "brand": "Puma",
-      "name": "Puma Model 11",
-      "price": 3490000,
-      "image": "assets/images/puma_model_11.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nữ",
-      "category": "Sneakers",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma0012",
-      "brand": "Puma",
-      "name": "Puma Model 12",
-      "price": 3580000,
-      "image": "assets/images/puma_model_12.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nam",
-      "category": "Sport",
-      "color": "Đen"
-    },
-    {
-      "id": "puma0013",
-      "brand": "Puma",
-      "name": "Puma Model 13",
-      "price": 3670000,
-      "image": "assets/images/puma_model_13.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nữ",
-      "category": "Sneakers",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma0014",
-      "brand": "Puma",
-      "name": "Puma Model 14",
-      "price": 3760000,
-      "image": "assets/images/puma_model_14.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nam",
-      "category": "Sport",
-      "color": "Đỏ"
-    },
-    {
-      "id": "puma0015",
-      "brand": "Puma",
-      "name": "Puma Model 15",
-      "price": 3850000,
-      "image": "assets/images/puma_model_15.png",
-      "description": "Puma nổi bật với phong cách cá tính và thể thao.",
-      "gender": "Nữ",
-      "category": "Sneakers",
-      "color": "Đen"
+      "color": "#0000FF"
     }
   ]
 }

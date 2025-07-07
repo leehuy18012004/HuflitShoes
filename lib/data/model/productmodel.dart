@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class Product {
   final String id;
   final String brand;
@@ -8,6 +10,10 @@ class Product {
   final String gender;
   final String category;
   final String color;
+  final Color colorCode;
+
+  final String type; // thêm type
+  final bool sale; // thêm sale
 
   Product({
     required this.id,
@@ -19,9 +25,13 @@ class Product {
     required this.gender,
     required this.category,
     required this.color,
+    required this.colorCode,
+    required this.type,
+    required this.sale,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
+    final String colorString = json['color'];
     return Product(
       id: json['id'],
       brand: json['brand'],
@@ -31,7 +41,35 @@ class Product {
       description: json['description'],
       gender: json['gender'],
       category: json['category'],
-      color: json['color'],
+      color: colorString,
+      colorCode: _mapColorNameToColor(colorString),
+      type: json['type'] ?? '', // thêm type
+      sale: json['sale'] ?? false, // thêm sale
     );
+  }
+
+  static Color _mapColorNameToColor(String colorName) {
+    switch (colorName.toLowerCase()) {
+      case 'đen':
+        return Colors.black;
+      case 'trắng':
+        return Colors.white;
+      case 'xám':
+        return Colors.grey;
+      case 'đỏ':
+        return Colors.red;
+      case 'xanh dương':
+        return Colors.blue;
+      case 'xanh navy':
+        return Color(0xFF001F3F);
+      case 'cam':
+        return Colors.orange;
+      case 'be':
+        return Color(0xFFF5F5DC);
+      case 'hồng':
+        return Colors.pink;
+      default:
+        return Colors.grey;
+    }
   }
 }
