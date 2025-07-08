@@ -12,6 +12,26 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<Map<String, dynamic>> _notifications = [
+    {
+      'title': 'Khuyến mãi lớn cuối tuần!',
+      'content': 'Giảm giá đến 50% cho tất cả sản phẩm.',
+      'read': false,
+      'time': '2 giờ trước',
+    },
+    {
+      'title': 'Đơn hàng đã được xác nhận',
+      'content': 'Cảm ơn bạn đã đặt hàng tại HUFLIT Shoes.',
+      'read': false,
+      'time': '1 ngày trước',
+    },
+    {
+      'title': 'Nhận ưu đãi sinh nhật',
+      'content': 'Chúc mừng sinh nhật! Nhận ngay mã giảm giá 100k.',
+      'read': true,
+      'time': '3 ngày trước',
+    },
+  ];
   int _selectedIndex = 0;
   late Future<List<Product>> _products;
   bool _showBanner = true;
@@ -361,68 +381,77 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Stack(
         children: [
-          // NỘI DUNG CHÍNH
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
-                      child: TextField(
-                        controller: _searchController,
-                        decoration: InputDecoration(
-                          hintText: 'Tìm kiếm giày...',
-                          prefixIcon: const Icon(Icons.search),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  controller: _searchController,
+                                  decoration: InputDecoration(
+                                    hintText: 'Tìm kiếm giày...',
+                                    prefixIcon: const Icon(Icons.search),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  onChanged: (value) {
+                                    final keyword = value.toLowerCase();
+                                    setState(() {
+                                      _suggestions =
+                                          allProducts.where((product) {
+                                            return product.name
+                                                    .toLowerCase()
+                                                    .contains(keyword) ||
+                                                product.brand
+                                                    .toLowerCase()
+                                                    .contains(keyword);
+                                          }).toList();
+                                    });
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              IconButton(
+                                icon: const Icon(Icons.filter_alt_outlined),
+                                onPressed: () => _showFilterPanel(context),
+                              ),
+                            ],
                           ),
-                        ),
-                        onChanged: (value) {
-                          final keyword = value.toLowerCase();
-                          setState(() {
-                            _suggestions =
-                                allProducts.where((product) {
-                                  return product.name.toLowerCase().contains(
-                                        keyword,
-                                      ) ||
-                                      product.brand.toLowerCase().contains(
-                                        keyword,
-                                      );
-                                }).toList();
-                          });
-                        },
+                          if (_suggestions.isNotEmpty)
+                            Container(
+                              height: 200,
+                              child: ListView.builder(
+                                itemCount: _suggestions.length,
+                                itemBuilder: (context, index) {
+                                  final suggestion = _suggestions[index];
+                                  return ListTile(
+                                    title: Text(suggestion.name),
+                                    subtitle: Text(suggestion.brand),
+                                    onTap: () {
+                                      setState(() {
+                                        _searchController.text =
+                                            suggestion.name;
+                                        _suggestions.clear();
+                                        filteredProducts = [suggestion];
+                                      });
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      icon: const Icon(Icons.filter_alt_outlined),
-                      onPressed: () => _showFilterPanel(context),
                     ),
                   ],
                 ),
-                if (_suggestions.isNotEmpty)
-                  Container(
-                    height: 200,
-                    child: ListView.builder(
-                      itemCount: _suggestions.length,
-                      itemBuilder: (context, index) {
-                        final suggestion = _suggestions[index];
-                        return ListTile(
-                          title: Text(suggestion.name),
-                          subtitle: Text(suggestion.brand),
-                          onTap: () {
-                            setState(() {
-                              _searchController.text = suggestion.name;
-                              _suggestions.clear();
-                              filteredProducts = [suggestion];
-                            });
-                          },
-                        );
-                      },
-                    ),
-                  ),
                 const SizedBox(height: 16),
                 Expanded(
                   child: GridView.builder(
@@ -500,53 +529,38 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-
-          // ✅ BANNER GIỮA MÀN HÌNH
           if (_showBanner)
-            Positioned.fill(
-              child: Align(
-                alignment: Alignment.center,
-                child: Material(
-                  elevation: 10,
-                  borderRadius: BorderRadius.circular(16),
-                  child: Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(
-                          'assets/images/banner.png',
-                          width: MediaQuery.of(context).size.width * 0.9,
-                          height: MediaQuery.of(context).size.height * 0.24,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      Positioned(
-                        top: 8,
-                        right: 8,
-                        child: GestureDetector(
-                          onTap: () => setState(() => _showBanner = false),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.6),
-                              shape: BoxShape.circle,
-                            ),
-                            padding: const EdgeInsets.all(4),
-                            child: const Icon(
-                              Icons.close,
-                              color: Colors.white,
-                              size: 16,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+            Center(
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.asset(
+                      'assets/images/banner.png',
+                      width: MediaQuery.of(context).size.width * 0.9,
+                      height: MediaQuery.of(context).size.height * 0.24,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: GestureDetector(
+                      onTap: () => setState(() => _showBanner = false),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.6),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(Icons.close, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
         ],
       ),
-
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
