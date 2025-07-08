@@ -12,6 +12,26 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<Map<String, dynamic>> _notifications = [
+  {
+    'title': 'Khuyến mãi lớn cuối tuần!',
+    'content': 'Giảm giá đến 50% cho tất cả sản phẩm.',
+    'read': false,
+    'time': '2 giờ trước',
+  },
+  {
+    'title': 'Đơn hàng đã được xác nhận',
+    'content': 'Cảm ơn bạn đã đặt hàng tại HUFLIT Shoes.',
+    'read': false,
+    'time': '1 ngày trước',
+  },
+  {
+    'title': 'Nhận ưu đãi sinh nhật',
+    'content': 'Chúc mừng sinh nhật! Nhận ngay mã giảm giá 100k.',
+    'read': true,
+    'time': '3 ngày trước',
+  },
+];
   int _selectedIndex = 0;
   late Future<List<Product>> _products;
   bool _showBanner = true;
@@ -372,187 +392,303 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  decoration: InputDecoration(
-                                    hintText: 'Tìm kiếm giày...',
-                                    prefixIcon: const Icon(Icons.search),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
+  children: [
+    IndexedStack(
+      index: _selectedIndex,
+      children: [
+        // Trang chủ
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _searchController,
+                                decoration: InputDecoration(
+                                  hintText: 'Tìm kiếm giày...',
+                                  prefixIcon: const Icon(Icons.search),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
-                                  onChanged: (value) {
-                                    final keyword = value.toLowerCase();
-                                    setState(() {
-                                      _suggestions =
-                                          allProducts.where((product) {
-                                            return product.name
-                                                    .toLowerCase()
-                                                    .contains(keyword) ||
-                                                product.brand
-                                                    .toLowerCase()
-                                                    .contains(keyword);
-                                          }).toList();
-                                    });
-                                  },
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton(
-                                icon: const Icon(Icons.filter_alt_outlined),
-                                onPressed: () => _showFilterPanel(context),
-                              ),
-                            ],
-                          ),
-                          if (_suggestions.isNotEmpty)
-                            Container(
-                              height: 200,
-                              child: ListView.builder(
-                                itemCount: _suggestions.length,
-                                itemBuilder: (context, index) {
-                                  final suggestion = _suggestions[index];
-                                  return ListTile(
-                                    title: Text(suggestion.name),
-                                    subtitle: Text(suggestion.brand),
-                                    onTap: () {
-                                      setState(() {
-                                        _searchController.text =
-                                            suggestion.name;
-                                        _suggestions.clear();
-                                        filteredProducts = [suggestion];
-                                      });
-                                    },
-                                  );
+                                onChanged: (value) {
+                                  final keyword = value.toLowerCase();
+                                  setState(() {
+                                    _suggestions =
+                                        allProducts.where((product) {
+                                          return product.name
+                                                  .toLowerCase()
+                                                  .contains(keyword) ||
+                                              product.brand
+                                                  .toLowerCase()
+                                                  .contains(keyword);
+                                        }).toList();
+                                  });
                                 },
                               ),
                             ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: GridView.builder(
-                    itemCount: filteredProducts.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.7,
+                            const SizedBox(width: 8),
+                            IconButton(
+                              icon: const Icon(Icons.filter_alt_outlined),
+                              onPressed: () => _showFilterPanel(context),
+                            ),
+                          ],
                         ),
-                    itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
-                      return Stack(
-                        children: [
+                        if (_suggestions.isNotEmpty)
                           Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: Colors.grey.shade100,
-                            ),
-                            padding: const EdgeInsets.all(8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Image.asset(
-                                    product.image,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                const Text(
-                                  'BÁN CHẠY',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.orange,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  product.name,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Text('${product.price}đ'),
-                              ],
+                            height: 200,
+                            child: ListView.builder(
+                              itemCount: _suggestions.length,
+                              itemBuilder: (context, index) {
+                                final suggestion = _suggestions[index];
+                                return ListTile(
+                                  title: Text(suggestion.name),
+                                  subtitle: Text(suggestion.brand),
+                                  onTap: () {
+                                    setState(() {
+                                      _searchController.text =
+                                          suggestion.name;
+                                      _suggestions.clear();
+                                      filteredProducts = [suggestion];
+                                    });
+                                  },
+                                );
+                              },
                             ),
                           ),
-                          Positioned(
-                            right: 8,
-                            bottom: 8,
-                            child: GestureDetector(
-                              onTap: () => _showSizePicker(product),
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.blue,
-                                ),
-                                padding: const EdgeInsets.all(6),
-                                child: const Icon(
-                                  Icons.add,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (_showBanner)
-            Center(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      'assets/images/banner.png',
-                      width: MediaQuery.of(context).size.width * 0.9,
-                      height: MediaQuery.of(context).size.height * 0.24,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: GestureDetector(
-                      onTap: () => setState(() => _showBanner = false),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.close, color: Colors.white),
-                      ),
+                      ],
                     ),
                   ),
                 ],
               ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: GridView.builder(
+                  itemCount: filteredProducts.length,
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        childAspectRatio: 0.7,
+                      ),
+                  itemBuilder: (context, index) {
+                    final product = filteredProducts[index];
+                    return Stack(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: Colors.grey.shade100,
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Image.asset(
+                                  product.image,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text(
+                                'BÁN CHẠY',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.orange,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                product.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text('${product.price}đ'),
+                            ],
+                          ),
+                        ),
+                        Positioned(
+                          right: 8,
+                          bottom: 8,
+                          child: GestureDetector(
+                            onTap: () => _showSizePicker(product),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.blue,
+                              ),
+                              padding: const EdgeInsets.all(6),
+                              child: const Icon(
+                                Icons.add,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Xu hướng
+        const Center(child: Text('Trang Xu hướng')),
+        // Live
+        const Center(child: Text('Trang Live')),
+        // Thông báo
+        // Thông báo
+Container(
+  color: Colors.grey.shade100,
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+        child: Row(
+          children: [
+            Icon(Icons.notifications_active, color: Colors.blue.shade700, size: 28),
+            const SizedBox(width: 10),
+            const Text(
+              'Thông báo',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
             ),
-        ],
+          ],
+        ),
       ),
+      Expanded(
+        child: _notifications.isEmpty
+            ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.notifications_off, size: 60, color: Colors.grey.shade400),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Không có thông báo nào',
+                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                itemCount: _notifications.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  final notification = _notifications[index];
+                  return Dismissible(
+                    key: ValueKey(notification['title'] + notification['time']),
+                    direction: DismissDirection.endToStart,
+                    background: Container(
+                      alignment: Alignment.centerRight,
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      color: Colors.redAccent,
+                      child: const Icon(Icons.delete, color: Colors.white, size: 28),
+                    ),
+                    onDismissed: (_) {
+                      setState(() {
+                        _notifications.removeAt(index);
+                      });
+                    },
+                    child: Card(
+                      elevation: notification['read'] ? 1 : 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      color: notification['read'] ? Colors.white : Colors.blue.shade50,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: notification['read'] ? Colors.grey.shade300 : Colors.blue,
+                          child: Icon(
+                            notification['read'] ? Icons.notifications_none : Icons.notifications,
+                            color: notification['read'] ? Colors.grey : Colors.white,
+                          ),
+                        ),
+                        title: Text(
+                          notification['title'],
+                          style: TextStyle(
+                            fontWeight: notification['read'] ? FontWeight.normal : FontWeight.bold,
+                            color: notification['read'] ? Colors.black54 : Colors.black87,
+                          ),
+                        ),
+                        subtitle: Text(
+                          notification['content'],
+                          style: TextStyle(
+                            color: notification['read'] ? Colors.grey : Colors.black87,
+                          ),
+                        ),
+                        trailing: Text(
+                          notification['time'],
+                          style: const TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                        onTap: () {
+                          setState(() {
+                            _notifications[index]['read'] = true;
+                          });
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+      ),
+    ],
+  ),
+),
+        // Tôi
+        const Center(child: Text('Trang Cá nhân')),
+      ],
+    ),
+    if (_showBanner && _selectedIndex == 0)
+      Center(
+        child: Stack(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset(
+                'assets/images/banner.png',
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: MediaQuery.of(context).size.height * 0.24,
+                fit: BoxFit.cover,
+              ),
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: GestureDetector(
+                onTap: () => setState(() => _showBanner = false),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.6),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.close, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+  ],
+),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
