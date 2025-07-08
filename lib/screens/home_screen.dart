@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../data/model/productmodel.dart';
 import '../data/service/productservice.dart';
 import '../data/provider/cart_provider.dart';
+import '../screens/trending_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -32,8 +33,12 @@ class _HomeScreenState extends State<HomeScreen> {
       'time': '3 ngày trước',
     },
   ];
+
   int _selectedIndex = 0;
   late Future<List<Product>> _products;
+  List<Product> allProducts = [];
+  List<Product> filteredProducts = [];
+  List<Product> _suggestions = [];
   bool _showBanner = true;
 
   Set<String> selectedBrands = {};
@@ -43,10 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool saleOnly = false;
   Set<String> selectedTypes = {};
 
-  TextEditingController _searchController = TextEditingController();
-  List<Product> _suggestions = [];
-  List<Product> allProducts = [];
-  List<Product> filteredProducts = [];
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -59,7 +61,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onItemTapped(int index) {
-    setState(() => _selectedIndex = index);
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 
   void _applyFilters() {
@@ -336,7 +340,207 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  Widget _buildHomeContent() {
+    return Stack(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _searchController,
+                                decoration: InputDecoration(
+                                  hintText: 'Tìm kiếm giày...',
+                                  prefixIcon: const Icon(Icons.search),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                onChanged: (value) {
+                                  final keyword = value.toLowerCase();
+                                  setState(() {
+                                    _suggestions =
+                                        allProducts.where((product) {
+                                          return product.name
+                                                  .toLowerCase()
+                                                  .contains(keyword) ||
+                                              product.brand
+                                                  .toLowerCase()
+                                                  .contains(keyword);
+                                        }).toList();
+                                  });
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            IconButton(
+                              icon: const Icon(Icons.filter_alt_outlined),
+                              onPressed: () => _showFilterPanel(context),
+                            ),
+                          ],
+                        ),
+                        if (_suggestions.isNotEmpty)
+                          SizedBox(
+                            height: 200,
+                            child: ListView.builder(
+                              itemCount: _suggestions.length,
+                              itemBuilder: (context, index) {
+                                final suggestion = _suggestions[index];
+                                return ListTile(
+                                  title: Text(suggestion.name),
+                                  subtitle: Text(suggestion.brand),
+                                  onTap: () {
+                                    setState(() {
+                                      _searchController.text = suggestion.name;
+                                      _suggestions.clear();
+                                      filteredProducts = [suggestion];
+                                    });
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: GridView.builder(
+                  itemCount: filteredProducts.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 0.7,
+                  ),
+                  itemBuilder: (context, index) {
+                    final product = filteredProducts[index];
+                    return Stack(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: Colors.grey.shade100,
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AspectRatio(
+                                aspectRatio: 1,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    product.image,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text(
+                                'BÁN CHẠY',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.orange,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                product.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text('${product.price}đ'),
+                            ],
+                          ),
+                        ),
+                        Positioned(
+                          right: 8,
+                          bottom: 8,
+                          child: GestureDetector(
+                            onTap: () => _showSizePicker(product),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.blue,
+                              ),
+                              padding: const EdgeInsets.all(6),
+                              child: const Icon(
+                                Icons.add,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (_showBanner)
+          Center(
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    'assets/images/banner.png',
+                    width: MediaQuery.of(context).size.width * 0.9,
+                    height: MediaQuery.of(context).size.height * 0.24,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: GestureDetector(
+                    onTap: () => setState(() => _showBanner = false),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.6),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.close, color: Colors.white),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    Widget body;
+    switch (_selectedIndex) {
+      case 0:
+        body = _buildHomeContent();
+        break;
+      case 1:
+        body = const TrendingScreen();
+        break;
+      default:
+        body = _buildHomeContent();
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -379,188 +583,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  decoration: InputDecoration(
-                                    hintText: 'Tìm kiếm giày...',
-                                    prefixIcon: const Icon(Icons.search),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                  onChanged: (value) {
-                                    final keyword = value.toLowerCase();
-                                    setState(() {
-                                      _suggestions =
-                                          allProducts.where((product) {
-                                            return product.name
-                                                    .toLowerCase()
-                                                    .contains(keyword) ||
-                                                product.brand
-                                                    .toLowerCase()
-                                                    .contains(keyword);
-                                          }).toList();
-                                    });
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton(
-                                icon: const Icon(Icons.filter_alt_outlined),
-                                onPressed: () => _showFilterPanel(context),
-                              ),
-                            ],
-                          ),
-                          if (_suggestions.isNotEmpty)
-                            Container(
-                              height: 200,
-                              child: ListView.builder(
-                                itemCount: _suggestions.length,
-                                itemBuilder: (context, index) {
-                                  final suggestion = _suggestions[index];
-                                  return ListTile(
-                                    title: Text(suggestion.name),
-                                    subtitle: Text(suggestion.brand),
-                                    onTap: () {
-                                      setState(() {
-                                        _searchController.text =
-                                            suggestion.name;
-                                        _suggestions.clear();
-                                        filteredProducts = [suggestion];
-                                      });
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: GridView.builder(
-                    itemCount: filteredProducts.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.7,
-                        ),
-                    itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
-                      return Stack(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: Colors.grey.shade100,
-                            ),
-                            padding: const EdgeInsets.all(8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Image.asset(
-                                    product.image,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                const Text(
-                                  'BÁN CHẠY',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.orange,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  product.name,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Text('${product.price}đ'),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            right: 8,
-                            bottom: 8,
-                            child: GestureDetector(
-                              onTap: () => _showSizePicker(product),
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.blue,
-                                ),
-                                padding: const EdgeInsets.all(6),
-                                child: const Icon(
-                                  Icons.add,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (_showBanner)
-            Center(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      'assets/images/banner.png',
-                      width: MediaQuery.of(context).size.width * 0.9,
-                      height: MediaQuery.of(context).size.height * 0.24,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: GestureDetector(
-                      onTap: () => setState(() => _showBanner = false),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.close, color: Colors.white),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
+      body: body,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
