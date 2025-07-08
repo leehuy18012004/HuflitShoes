@@ -25,9 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   TextEditingController _searchController = TextEditingController();
   List<Product> _suggestions = [];
-  List<Product> allProducts = []; // chứa toàn bộ sản phẩm gốc
-  List<Product> displayedProducts = []; // chứa danh sách sản phẩm sau khi lọc
-
+  List<Product> allProducts = [];
   List<Product> filteredProducts = [];
 
   @override
@@ -49,21 +47,17 @@ class _HomeScreenState extends State<HomeScreen> {
         allProducts.where((product) {
           final matchesBrand =
               selectedBrands.isEmpty || selectedBrands.contains(product.brand);
-
           final matchesColor =
               selectedColors.isEmpty ||
               selectedColors.contains(product.color.toLowerCase());
-
           final matchesGender =
               selectedGenders.isEmpty ||
               (product.gender != null &&
                   selectedGenders.contains(product.gender.toLowerCase()));
-
           final matchesType =
               selectedTypes.isEmpty ||
               (product.type != null &&
                   selectedTypes.contains(product.type.toLowerCase()));
-
           final matchesPrice =
               selectedPrices.isEmpty ||
               selectedPrices.any((priceRange) {
@@ -95,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
         }).toList();
 
     setState(() {
-      displayedProducts = filtered;
+      filteredProducts = filtered;
     });
   }
 
@@ -253,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pop(context);
-                          _applyFilters(); // Gọi hàm lọc ở đây
+                          _applyFilters();
                         },
                         child: const Text('Áp dụng bộ lọc'),
                       ),
@@ -273,7 +267,6 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (context) {
         int? tempSize;
-
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
@@ -284,22 +277,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: List.generate(8, (index) {
                   int size = 38 + index;
                   bool isSelected = tempSize == size;
-
                   return ChoiceChip(
                     label: Text(
                       size.toString(),
                       style: TextStyle(
                         color: isSelected ? Colors.white : Colors.black,
-                        fontWeight:
-                            isSelected ? FontWeight.bold : FontWeight.normal,
                       ),
                     ),
                     selected: isSelected,
                     selectedColor: Colors.blue,
                     backgroundColor: Colors.grey.shade200,
-                    onSelected: (_) {
-                      setState(() => tempSize = size);
-                    },
+                    onSelected: (_) => setState(() => tempSize = size),
                   );
                 }),
               ),
@@ -373,77 +361,68 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Stack(
         children: [
+          // NỘI DUNG CHÍNH
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _searchController,
-                                  decoration: InputDecoration(
-                                    hintText: 'Tìm kiếm giày...',
-                                    prefixIcon: const Icon(Icons.search),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                  onChanged: (value) {
-                                    final keyword = value.toLowerCase();
-                                    setState(() {
-                                      _suggestions =
-                                          allProducts.where((product) {
-                                            return product.name
-                                                    .toLowerCase()
-                                                    .contains(keyword) ||
-                                                product.brand
-                                                    .toLowerCase()
-                                                    .contains(keyword);
-                                          }).toList();
-                                    });
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton(
-                                icon: const Icon(Icons.filter_alt_outlined),
-                                onPressed: () => _showFilterPanel(context),
-                              ),
-                            ],
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: 'Tìm kiếm giày...',
+                          prefixIcon: const Icon(Icons.search),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          if (_suggestions.isNotEmpty)
-                            Container(
-                              height: 200,
-                              child: ListView.builder(
-                                itemCount: _suggestions.length,
-                                itemBuilder: (context, index) {
-                                  final suggestion = _suggestions[index];
-                                  return ListTile(
-                                    title: Text(suggestion.name),
-                                    subtitle: Text(suggestion.brand),
-                                    onTap: () {
-                                      setState(() {
-                                        _searchController.text =
-                                            suggestion.name;
-                                        _suggestions.clear();
-                                        filteredProducts = [suggestion];
-                                      });
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                        ],
+                        ),
+                        onChanged: (value) {
+                          final keyword = value.toLowerCase();
+                          setState(() {
+                            _suggestions =
+                                allProducts.where((product) {
+                                  return product.name.toLowerCase().contains(
+                                        keyword,
+                                      ) ||
+                                      product.brand.toLowerCase().contains(
+                                        keyword,
+                                      );
+                                }).toList();
+                          });
+                        },
                       ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      icon: const Icon(Icons.filter_alt_outlined),
+                      onPressed: () => _showFilterPanel(context),
                     ),
                   ],
                 ),
+                if (_suggestions.isNotEmpty)
+                  Container(
+                    height: 200,
+                    child: ListView.builder(
+                      itemCount: _suggestions.length,
+                      itemBuilder: (context, index) {
+                        final suggestion = _suggestions[index];
+                        return ListTile(
+                          title: Text(suggestion.name),
+                          subtitle: Text(suggestion.brand),
+                          onTap: () {
+                            setState(() {
+                              _searchController.text = suggestion.name;
+                              _suggestions.clear();
+                              filteredProducts = [suggestion];
+                            });
+                          },
+                        );
+                      },
+                    ),
+                  ),
                 const SizedBox(height: 16),
                 Expanded(
                   child: GridView.builder(
@@ -521,38 +500,53 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+
+          // ✅ BANNER GIỮA MÀN HÌNH
           if (_showBanner)
-            Center(
-              child: Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      'assets/images/banner.png',
-                      width: MediaQuery.of(context).size.width * 0.9,
-                      height: MediaQuery.of(context).size.height * 0.24,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: GestureDetector(
-                      onTap: () => setState(() => _showBanner = false),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
-                          shape: BoxShape.circle,
+            Positioned.fill(
+              child: Align(
+                alignment: Alignment.center,
+                child: Material(
+                  elevation: 10,
+                  borderRadius: BorderRadius.circular(16),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.asset(
+                          'assets/images/banner.png',
+                          width: MediaQuery.of(context).size.width * 0.9,
+                          height: MediaQuery.of(context).size.height * 0.24,
+                          fit: BoxFit.cover,
                         ),
-                        child: const Icon(Icons.close, color: Colors.white),
                       ),
-                    ),
+                      Positioned(
+                        top: 8,
+                        right: 8,
+                        child: GestureDetector(
+                          onTap: () => setState(() => _showBanner = false),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.6),
+                              shape: BoxShape.circle,
+                            ),
+                            padding: const EdgeInsets.all(4),
+                            child: const Icon(
+                              Icons.close,
+                              color: Colors.white,
+                              size: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
         ],
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
