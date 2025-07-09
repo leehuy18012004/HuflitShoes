@@ -15,15 +15,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   late Timer _timer;
 
   final List<Map<String, String>> _pages = [
-    {"image": "assets/images/wl1.png", "title": ""},
-    {"image": "assets/images/wl2.png", "title": ""},
-    {"image": "assets/images/wl3.png", "title": ""},
+    {
+      "image": "assets/images/wl1.png",
+      "title": "Chất lượng bắt đầu từ bước chân!",
+    },
+    {
+      "image": "assets/images/wl2.png",
+      "title": "Giày không chỉ để đi – mà để khẳng định cá tính!",
+    },
+    {
+      "image": "assets/images/wl3.png",
+      "title": "Giày đẹp không chờ đợi – mua ngay thôi kẻo lỡ!",
+    },
   ];
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
+    _timer = Timer.periodic(const Duration(seconds: 3), (Timer timer) {
       if (_currentPage < 2) {
         _currentPage++;
         _controller.animateToPage(

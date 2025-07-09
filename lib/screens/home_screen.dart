@@ -474,7 +474,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Container(
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.blue,
+                                color: Colors.lightBlueAccent,
                               ),
                               padding: const EdgeInsets.all(6),
                               child: const Icon(
@@ -501,8 +501,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(16),
                   child: Image.asset(
                     'assets/images/banner.png',
-                    width: MediaQuery.of(context).size.width * 0.9,
-                    height: MediaQuery.of(context).size.height * 0.24,
+                    width: MediaQuery.of(context).size.width * 1.5,
+                    height: MediaQuery.of(context).size.height * 0.25,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -543,12 +543,57 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'HUFLIT Shoes',
-          style: TextStyle(color: Colors.black),
-        ),
+        automaticallyImplyLeading: false, // Ẩn nút back mặc định
         backgroundColor: Colors.white,
         elevation: 0,
+        title: GestureDetector(
+          onTapDown: (details) async {
+            final RenderBox renderBox = context.findRenderObject() as RenderBox;
+            final Offset offset = renderBox.localToGlobal(Offset.zero);
+
+            final String? selected = await showMenu<String>(
+              context: context,
+              position: RelativeRect.fromLTRB(
+                offset.dx,
+                offset.dy + kToolbarHeight,
+                0,
+                0,
+              ),
+              items: const [
+                PopupMenuItem<String>(
+                  value: 'email',
+                  child: Text('levonhathuy@gmail.com'),
+                ),
+                PopupMenuDivider(),
+                PopupMenuItem<String>(
+                  value: 'logout',
+                  child: Text('Đăng xuất'),
+                ),
+              ],
+            );
+
+            if (selected == 'logout') {
+              Navigator.pushReplacementNamed(context, '/login');
+            }
+          },
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset('assets/images/logo.png', width: 28, height: 28),
+                const SizedBox(width: 8),
+                const Text(
+                  'Huflit Shoes',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
         actions: [
           Consumer<CartProvider>(
             builder: (context, cart, child) {
@@ -583,6 +628,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+
       body: body,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,

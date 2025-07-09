@@ -194,7 +194,7 @@ class _TrendingScreenState extends State<TrendingScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _section('Top 3 hôm nay', top3),
-              _section('Màu trắng thời trang', white),
+              _section('Phong cách tối giản', white),
               _section('Dành cho Nam', male),
               _section('Dành cho Nữ', female),
               const SizedBox(height: 24),

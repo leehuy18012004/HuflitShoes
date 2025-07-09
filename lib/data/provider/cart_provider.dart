@@ -6,11 +6,7 @@ class CartItem {
   final int size;
   int quantity;
 
-  CartItem({
-    required this.product,
-    required this.size,
-    this.quantity = 1,
-  });
+  CartItem({required this.product, required this.size, this.quantity = 1});
 }
 
 class CartProvider with ChangeNotifier {
@@ -19,7 +15,6 @@ class CartProvider with ChangeNotifier {
   List<CartItem> get items => _items;
 
   void addToCart(Product product, int size) {
-    // Kiểm tra nếu sản phẩm cùng size đã tồn tại thì tăng số lượng
     final index = _items.indexWhere(
       (item) => item.product.id == product.id && item.size == size,
     );
@@ -37,13 +32,45 @@ class CartProvider with ChangeNotifier {
     return _items.fold(0, (sum, item) => sum + item.quantity);
   }
 
-  void removeItem(Product product, int size) {
+  /// ➕ Tăng số lượng
+  void increaseQuantity(Product product, int size) {
+    final index = _items.indexWhere(
+      (item) => item.product.id == product.id && item.size == size,
+    );
+    if (index != -1) {
+      _items[index].quantity++;
+      notifyListeners();
+    }
+  }
+
+  /// ➖ Giảm số lượng (không nhỏ hơn 1)
+  void decreaseQuantity(Product product, int size) {
+    final index = _items.indexWhere(
+      (item) => item.product.id == product.id && item.size == size,
+    );
+    if (index != -1 && _items[index].quantity > 1) {
+      _items[index].quantity--;
+      notifyListeners();
+    }
+  }
+
+  /// 🗑️ Xoá sản phẩm
+  void removeFromCart(Product product, int size) {
     _items.removeWhere(
       (item) => item.product.id == product.id && item.size == size,
     );
     notifyListeners();
   }
 
+  /// 💰 Tổng tiền
+  int get totalPrice {
+    return _items.fold(
+      0,
+      (sum, item) => sum + item.product.price * item.quantity,
+    );
+  }
+
+  /// 🧹 Xoá toàn bộ giỏ hàng
   void clearCart() {
     _items.clear();
     notifyListeners();

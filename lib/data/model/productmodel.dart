@@ -12,8 +12,8 @@ class Product {
   final String color;
   final Color colorCode;
 
-  final String type; // thêm type
-  final bool sale; // thêm sale
+  final String type;
+  final bool sale;
 
   Product({
     required this.id,
@@ -42,34 +42,18 @@ class Product {
       gender: json['gender'],
       category: json['category'],
       color: colorString,
-      colorCode: _mapColorNameToColor(colorString),
-      type: json['type'] ?? '', // thêm type
-      sale: json['sale'] ?? false, // thêm sale
+      colorCode: _parseHexColor(colorString),
+      type: json['type'] ?? '',
+      sale: json['sale'] ?? false,
     );
   }
 
-  static Color _mapColorNameToColor(String colorName) {
-    switch (colorName.toLowerCase()) {
-      case 'đen':
-        return Colors.black;
-      case 'trắng':
-        return Colors.white;
-      case 'xám':
-        return Colors.grey;
-      case 'đỏ':
-        return Colors.red;
-      case 'xanh dương':
-        return Colors.blue;
-      case 'xanh navy':
-        return Color(0xFF001F3F);
-      case 'cam':
-        return Colors.orange;
-      case 'be':
-        return Color(0xFFF5F5DC);
-      case 'hồng':
-        return Colors.pink;
-      default:
-        return Colors.grey;
+  /// Hàm này hỗ trợ mã hex như "#FF0000" hoặc "FF0000"
+  static Color _parseHexColor(String hexColor) {
+    hexColor = hexColor.toUpperCase().replaceAll("#", "");
+    if (hexColor.length == 6) {
+      hexColor = "FF$hexColor"; // Thêm độ mờ nếu thiếu
     }
+    return Color(int.parse("0x$hexColor"));
   }
 }
