@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:huflitshoes/screens/onboarding_screen.dart';
 import 'register_screen.dart';
+import '../widgets/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   final String? email;
@@ -17,11 +19,28 @@ class _LoginScreenState extends State<LoginScreen> {
   late TextEditingController _emailController;
   late TextEditingController _passwordController;
 
+  final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email', 'profile']);
+
   @override
   void initState() {
     super.initState();
     _emailController = TextEditingController(text: widget.email ?? '');
     _passwordController = TextEditingController(text: widget.password ?? '');
+
+    _googleSignIn
+        .signInSilently(suppressErrors: true)
+        .then((user) {
+          if (user != null) {
+            // Đã đăng nhập rồi, chuyển sang màn hình tiếp theo
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+            );
+          }
+        })
+        .catchError((error) {
+          // Không làm gì khi lỗi, tránh popup
+        });
   }
 
   @override
@@ -29,6 +48,16 @@ class _LoginScreenState extends State<LoginScreen> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> _signInWithGoogle() async {
+    final user = await AuthService.signInWithGoogle(context);
+    if (user != null) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+      );
+    }
   }
 
   @override
@@ -52,7 +81,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                 ),
               ),
-
               const SizedBox(height: 20),
 
               // Email
@@ -106,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 10),
 
-              // Nút đăng nhập
+              // Nút đăng nhập bằng email
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -125,7 +153,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     );
                   },
-
                   child: const Text(
                     'ĐĂNG NHẬP',
                     style: TextStyle(color: Colors.white),
@@ -145,11 +172,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(15),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: _signInWithGoogle,
               ),
+
               const SizedBox(height: 12),
 
-              // Đăng nhập với Apple
+              // Đăng nhập với Apple (dummy)
               OutlinedButton.icon(
                 icon: Image.asset('assets/images/apple.png', height: 24),
                 label: const Text('Đăng nhập với Apple'),
@@ -159,7 +187,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(15),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  // Chưa tích hợp Apple
+                },
               ),
 
               const SizedBox(height: 16),

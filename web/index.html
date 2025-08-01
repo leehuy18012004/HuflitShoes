@@ -1,20 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
+  <meta name="google-signin-client_id" content="169672645434-rbo2v6cqspknjqmoafm3sckudvh6k92k.apps.googleusercontent.com">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -31,8 +19,36 @@
 
   <title>huflitshoes</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Google Identity Services SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Script khởi tạo Google Sign-In -->
+  <script>
+    function handleCredentialResponse(response) {
+      console.log("Google Credential:", response);
+      window.dispatchEvent(new CustomEvent('google-login-success', { detail: response }));
+    }
+
+    window.onload = function () {
+      google.accounts.id.initialize({
+        client_id: "169672645434-rbo2v6cqspknjqmoafm3sckudvh6k92k.apps.googleusercontent.com",
+        callback: handleCredentialResponse,
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("google-signin-button"),
+        { theme: "outline", size: "large", width: "100%" }
+      );
+    };
+  </script>
 </head>
+
 <body>
+  <!-- Nút Google Sign-In sẽ render tại đây -->
+  <div id="google-signin-button" style="width: 240px; margin: 20px auto;"></div>
+
+  <!-- Flutter app -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

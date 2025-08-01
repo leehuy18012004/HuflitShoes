@@ -4,6 +4,9 @@ import '../data/model/productmodel.dart';
 import '../data/service/productservice.dart';
 import '../data/provider/cart_provider.dart';
 import '../screens/trending_screen.dart';
+import '../widgets/user_provider.dart';
+import '../widgets/auth_service.dart';
+import '../screens/camera_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -537,100 +540,80 @@ class _HomeScreenState extends State<HomeScreen> {
       case 1:
         body = const TrendingScreen();
         break;
+      case 2:
+        body = const CameraScreen();
+        break;
       default:
         body = _buildHomeContent();
     }
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        automaticallyImplyLeading: false, // Ẩn nút back mặc định
+        automaticallyImplyLeading: false, // Ẩn nút back
         backgroundColor: Colors.white,
         elevation: 0,
-        title: GestureDetector(
-          onTapDown: (details) async {
-            final RenderBox renderBox = context.findRenderObject() as RenderBox;
-            final Offset offset = renderBox.localToGlobal(Offset.zero);
+        title: Consumer<UserProvider>(
+          builder: (context, userProv, child) {
+            final email = userProv.email ?? 'Chưa đăng nhập';
+            return GestureDetector(
+              onTapDown: (details) async {
+                final RenderBox renderBox =
+                    context.findRenderObject() as RenderBox;
+                final Offset offset = renderBox.localToGlobal(Offset.zero);
 
-            final String? selected = await showMenu<String>(
-              context: context,
-              position: RelativeRect.fromLTRB(
-                offset.dx,
-                offset.dy + kToolbarHeight,
-                0,
-                0,
-              ),
-              items: const [
-                PopupMenuItem<String>(
-                  value: 'email',
-                  child: Text('levonhathuy@gmail.com'),
-                ),
-                PopupMenuDivider(),
-                PopupMenuItem<String>(
-                  value: 'logout',
-                  child: Text('Đăng xuất'),
-                ),
-              ],
-            );
+                final String? selected = await showMenu<String>(
+                  context: context,
+                  position: RelativeRect.fromLTRB(
+                    offset.dx,
+                    offset.dy + kToolbarHeight,
+                    0,
+                    0,
+                  ),
+                  items: [
+                    PopupMenuItem<String>(value: 'email', child: Text(email)),
+                    const PopupMenuDivider(),
+                    const PopupMenuItem<String>(
+                      value: 'logout',
+                      child: Text('Đăng xuất'),
+                    ),
+                  ],
+                );
 
-            if (selected == 'logout') {
-              Navigator.pushReplacementNamed(context, '/login');
-            }
-          },
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset('assets/images/logo.png', width: 28, height: 28),
-                const SizedBox(width: 8),
-                const Text(
-                  'Huflit Shoes',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          Consumer<CartProvider>(
-            builder: (context, cart, child) {
-              return Stack(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.shopping_cart, color: Colors.black),
-                    onPressed: () => Navigator.pushNamed(context, '/cart'),
-                  ),
-                  if (cart.itemCount > 0)
-                    Positioned(
-                      right: 6,
-                      top: 6,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Text(
-                          '${cart.itemCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                          ),
-                        ),
+                if (selected == 'logout') {
+                  await AuthService.signOut(context);
+                  Navigator.pushReplacementNamed(context, '/login');
+                }
+              },
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/images/logo.png',
+                      width: 28,
+                      height: 28,
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'Huflit Shoes',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                ],
-              );
-            },
-          ),
-        ],
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
       ),
 
       body: body,
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.white,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         selectedItemColor: Colors.black,
@@ -641,7 +624,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.trending_up),
             label: 'Xu hướng',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.live_tv), label: 'Live'),
+          BottomNavigationBarItem(icon: Icon(Icons.camera), label: 'Camera'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Thông báo',
