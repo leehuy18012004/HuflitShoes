@@ -7,12 +7,17 @@ import 'screens/register_screen.dart';
 import 'screens/cart_screen.dart';
 import 'data/provider/cart_provider.dart';
 import '../widgets/user_provider.dart';
+import 'data/provider/notification_provider.dart';
+import 'data/provider/order_provider.dart';
+import '../screens/product_detail_screen.dart';
 
 void main() {
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider()),
+        ChangeNotifierProvider(create: (_) => OrderProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
       ],
       child: const MyApp(),
@@ -36,17 +41,12 @@ class MyApp extends StatelessWidget {
         '/cart': (context) => const CartScreen(),
       },
       theme: ThemeData(
-        scaffoldBackgroundColor:
-            Colors.white, // Đảm bảo toàn bộ ứng dụng có nền trắng
-        appBarTheme: AppBarTheme(
-          backgroundColor: Colors.white, // AppBar cũng có nền trắng
-          elevation: 0,
-        ),
+        scaffoldBackgroundColor: Colors.white,
+        appBarTheme: AppBarTheme(backgroundColor: Colors.white, elevation: 0),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          backgroundColor:
-              Colors.white, // Đảm bảo màu nền của BottomNavigationBar là trắng
-          selectedItemColor: Colors.black, // Màu item được chọn
-          unselectedItemColor: Colors.grey, // Màu item chưa được chọn
+          backgroundColor: Colors.white,
+          selectedItemColor: Colors.black,
+          unselectedItemColor: Colors.grey,
         ),
       ),
     );

@@ -14,15 +14,15 @@ class CartProvider with ChangeNotifier {
 
   List<CartItem> get items => _items;
 
-  void addToCart(Product product, int size) {
+  void addToCart(Product product, int size, [int quantity = 1]) {
     final index = _items.indexWhere(
       (item) => item.product.id == product.id && item.size == size,
     );
 
     if (index >= 0) {
-      _items[index].quantity += 1;
+      _items[index].quantity += quantity;
     } else {
-      _items.add(CartItem(product: product, size: size));
+      _items.add(CartItem(product: product, size: size, quantity: quantity));
     }
 
     notifyListeners();
